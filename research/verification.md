@@ -15,4 +15,13 @@
 
 补测通过：亮/暗切换、390px 视口列表无水平溢出、三种入口可切换，子路径加载及 hash 深链刷新正常。浏览器运行时、控制台、HTTP 错误和关键资源加载失败均为 **0**。
 
-`npm ci`、`npm test`（6/6）、`npm run build` 通过。可从源码运行 `node scripts/browser-smoke.mjs` 复现浏览器检查；前置条件见 README。未跑跨浏览器矩阵、屏幕阅读器审计、多人协作或线上 Pages 流水线。GitHub Pages 发布配置已写入，但未公开部署。
+`npm ci`、`npm test`（6/6）、`npm run build` 通过。可从源码运行 `node scripts/browser-smoke.mjs` 复现浏览器检查；前置条件见 README。未跑跨浏览器矩阵、屏幕阅读器审计或多人协作。
+
+## GitHub Pages 线上复验
+
+- 仓库：[phodal/agentic-requirements-lab](https://github.com/phodal/agentic-requirements-lab)（公开）。
+- 在线 Demo：<https://phodal.github.io/agentic-requirements-lab/>，`index.html`、`src/app.js`、样式与 `relay-offline.html` 均返回 **200**。
+- `.github/workflows/pages.yml` 的 build 与 deploy 两步均成功；同一套 8 场景浏览器脚本以 `DEMO_URL` 指向线上地址再次全部通过，运行时/控制台/资源错误为 **0**。
+- 直接加载 `#/requirements/REQ-104/canvas` 与 `#/requirements/REQ-104/spec` 深链成功（画布 6 个节点、嵌入式原型可运行；Spec 显示 V2 In review 与已批准基线）。项目子路径与 hash 路由无需 SPA 回退。
+
+浏览器脚本会清理并写入其专用测试配置中的 LocalStorage；这只影响该无头配置，不会改动真实访客浏览器中的数据。部署结果不等于真实用户验收或生产可用性。
