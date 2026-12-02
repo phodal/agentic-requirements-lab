@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relay: an interactive, local-first requirements engineering workspace demo.">
+  <meta name="color-scheme" content="light dark">
+  <title>Requirements · Relay</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b4ae2'/%3E%3Cpath fill='white' d='M8 9h10a3 3 0 0 1 2 5H9l5-3H7zm16 14H14a3 3 0 0 1-2-5h11l-5 3h7z'/%3E%3C/svg%3E">
+  <!-- relay-styles:start -->
+  <link rel="stylesheet" href="./src/base.css">
+  <link rel="stylesheet" href="./src/canvas.css">
+  <link rel="stylesheet" href="./src/studio.css">
+  <link rel="stylesheet" href="./src/spec.css">
+  <!-- relay-styles:end -->
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Relay needs JavaScript to run its local interactive workspace.</noscript>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
