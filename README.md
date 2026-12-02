@@ -25,7 +25,7 @@ Relay is a browser-only product prototype for moving from an incoming requiremen
 
 ## GitHub Pages
 
-`.github/workflows/ci.yml` runs tests and the static build. `.github/workflows/pages.yml` publishes only when manually dispatched. Once an owner and visibility are confirmed and the repository is pushed, set **Settings → Pages → Source → GitHub Actions** and run **Deploy Demo to GitHub Pages**. All built paths are relative and the router uses `#` fragments, so a project subpath and deep links work without a SPA redirect or Vite base configuration. The workflow is prepared; this checkout does not imply that a remote repository or public site exists.
+`.github/workflows/ci.yml` runs tests and the static build. `.github/workflows/pages.yml` publishes on each push to `main`, or manually from **Actions**. The repository is public at https://github.com/phodal/agentic-requirements-lab and the demo is published at **https://phodal.github.io/agentic-requirements-lab/** with **Settings → Pages → Source → GitHub Actions**. All built paths are relative and the router uses `#` fragments, so the project subpath and deep links work without an SPA redirect or Vite base configuration.
 
 ## Boundaries
 
